@@ -1,0 +1,51 @@
+@{
+    ViewBag.Title = "Upload Resume";
+}
+
+<h2>Resume Matcher</h2>
+<p class="subtitle">Upload your resume and paste a job description to analyze the match.</p>
+
+<div class="center-box">
+    <form asp-controller="Matcher" asp-action="Match" method="post" enctype="multipart/form-data">
+        @*Resume File Upload*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label class="form-label pt">Resume File</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="@(new ResumeUploadRequest().ResumeFile)" name="resumeRequest.ResumeFile" type="file" accept=".pdf,.docx" class="form-input" />
+                <span class="text-muted">Accepted formats: PDF, DOCX</span>
+            </div>
+        </div>
+
+        @*Job Description*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label class="form-label pt">Job Description</label>
+            </div>
+            <div class="flex-1">
+                <textarea name="jobRequest.JobDescriptionText" class="form-input textarea-large" placeholder="Paste the job description here..."></textarea>
+            </div>
+        </div>
+
+        @*Submit*@
+        <div class="form-field flex">
+            <div class="w-25"></div>
+            <div class="flex-1">
+                <button type="submit" class="button button-black-back">Analyze Match</button>
+
+                @if (ViewBag.Errors != null)
+                {
+                    <div class="text-red mt">
+                        <ul>
+                            @foreach (var error in ViewBag.Errors)
+                            {
+                                <li class="ml">@error</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Entities/Entities.csproj" />
+  <Project Path="ResumeMatcher/ResumeMatcher.csproj" />
+  <Project Path="ServiceContracts/ServiceContracts.csproj" />
+  <Project Path="Services/Services.csproj" />
+</Solution>

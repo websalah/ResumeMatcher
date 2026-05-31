@@ -1,0 +1,110 @@
+@model MatchResultResponse
+@{
+    ViewBag.Title = "Match Result";
+}
+
+<a asp-controller="Matcher" asp-action="Index" class="link-hover">Back to Upload</a>
+<h2>Match Result</h2>
+
+<!-- Score Dashboard -->
+<div class="score-dashboard">
+    <div class="score-circle">
+        <span class="score-value">@Model.SimilarityPercentage</span>
+        <span class="score-label">Match Score</span>
+    </div>
+    <div class="score-details">
+        <div class="detail-item">
+            <span class="detail-label">Resume</span>
+            <span class="detail-value">@Model.ResumeFileName</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Resume Words</span>
+            <span class="detail-value">@Model.ResumeWordCount</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">JD Words</span>
+            <span class="detail-value">@Model.JobDescriptionWordCount</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Matching</span>
+            <span class="detail-value">@Model.MatchingKeywords.Count keywords</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Missing</span>
+            <span class="detail-value">@Model.MissingKeywords.Count keywords</span>
+        </div>
+    </div>
+</div>
+
+<!-- Keywords Sections -->
+<div class="flex keywords-container">
+    @*Matching Keywords*@
+    <div class="flex-1 keyword-box">
+        <h3>Matching Keywords</h3>
+        @if (Model.MatchingKeywords.Count > 0)
+        {
+            <div class="keyword-tags">
+                @foreach (var keyword in Model.MatchingKeywords)
+                {
+                    <span class="tag tag-match">@keyword</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No matching keywords found.</p>
+        }
+    </div>
+
+    @*Missing Keywords*@
+    <div class="flex-1 keyword-box">
+        <h3>Missing Keywords</h3>
+        @if (Model.MissingKeywords.Count > 0)
+        {
+            <div class="keyword-tags">
+                @foreach (var keyword in Model.MissingKeywords)
+                {
+                    <span class="tag tag-missing">@keyword</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No missing keywords - great match!</p>
+        }
+    </div>
+</div>
+
+<!-- Keyword Details Table -->
+<div class="mt">
+    <h3>Keyword Details</h3>
+    <table class="table w-100">
+        <thead>
+            <tr>
+                <th>Keyword</th>
+                <th>Resume TF-IDF</th>
+                <th>JD TF-IDF</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model.KeywordDetails.Take(50))
+            {
+                <tr class="@(detail.IsMatching ? "" : "row-missing")">
+                    <td>@detail.Keyword</td>
+                    <td>@detail.ResumeScore.ToString("F4")</td>
+                    <td>@detail.JobDescriptionScore.ToString("F4")</td>
+                    <td>@(detail.IsMatching ? "Match" : "Missing")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Export Button -->
+<div class="mt mb">
+    <form asp-controller="Matcher" asp-action="ExportPdf" method="post">
+        <input type="hidden" name="resultId" value="@ViewBag.ResultId" />
+        <button type="submit" class="button button-black-back">Export as PDF</button>
+    </form>
+</div>
